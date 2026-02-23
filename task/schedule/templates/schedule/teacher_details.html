@@ -1,0 +1,9 @@
+{% extends "schedule/base.html" %}
+
+{% block content %}
+<h2>Name: {{ teacher.name }}</h2>
+<h2>Surname: {{ teacher.surname }}</h2>
+<h2>Age: {{ teacher.age }}</h2>
+<p>{{ teacher.about }}</p>
+<a href="{% url 'schedule:courses_list' %}">Go back to the list of courses</a>
+{% endblock %}

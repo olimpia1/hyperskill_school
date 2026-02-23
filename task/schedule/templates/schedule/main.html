@@ -1,0 +1,26 @@
+{% extends "schedule/base.html" %}
+
+{% block content %}
+    <li>
+    <a href="/signup/">Sign up</a>
+</li>
+    <li>
+<a href="/login/">Login</a>
+</li>
+    <h1>Courses</h1>
+
+    <form method="get">
+        <input type="text" name="q" class="search" placeholder="Search courses">
+        <button type="submit">search</button>
+    </form>
+    <p>{{ count }} courses available</p>
+    <ul>
+        {% for course in object_list %}
+            <li>
+                <a href="{{ course.get_absolute_url }}">{{ course.title }}</a>
+            </li>
+        {% empty %}
+            <li>No courses available</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

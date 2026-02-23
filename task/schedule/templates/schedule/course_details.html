@@ -1,0 +1,28 @@
+{% extends "schedule/base.html" %}
+
+{% block content %}
+<h2>{{ course.title }}</h2>
+<p>{{ course.info }}</p>
+<p>Duration: {{ course.duration_months }} months</p>
+<p>Price: {{ course.price }} $</p>
+<h2>Teacher of the course:</h2>
+<li>
+    {% for teacher in course.teacher.all %}
+    <a href="{{ teacher.get_absolute_url }}">{{ teacher.name }} {{ teacher.surname }}</a>
+    {% endfor %}
+</li>
+<h2>Already studying:</h2>
+<li>
+    {% for student in course.student_set.all %}
+    <p>{{ student.name }} {{ student.surname }}</p>
+    {% endfor %}
+</li>
+<h2>Join us!</h2>
+<li>
+    <a href="{% url 'schedule:add_course' %}">Apply to the course {{ course.title }}</a>
+</li>
+    <li>
+<a href="{% url 'schedule:courses_list' %}">Go back to the list of courses</a>
+</li>
+
+{% endblock %}
